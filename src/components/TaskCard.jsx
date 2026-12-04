@@ -1,5 +1,11 @@
-export default function TaskCard({ task, onComplete }) {
-  // TODO: Show task status and call onComplete(task.id) from a button.
-  // Disable completion when the task is already done.
-  return <li className="task-card"><strong>{task.title}</strong></li>;
+﻿export default function TaskCard({ task, onComplete }) {
+  const completed = task.status === 'done';
+
+  return <li className="task-card">
+    <strong>{task.title}</strong>
+    <span>{completed ? 'Done' : 'Open'}</span>
+    <button type="button" disabled={completed} onClick={() => onComplete(task.id)}>
+      {completed ? 'Completed' : 'Complete'}
+    </button>
+  </li>;
 }
